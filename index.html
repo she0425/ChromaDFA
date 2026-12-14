@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChromaDFA — Color Lexical Analyzer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="studio-card" id="studioCard">
+      <header class="header">
+        <div class="badge">CS302 • DFA LEXICAL ANALYZER</div>
+        <h1>Chroma<span>DFA</span></h1>
+        <p>
+          Type a HEX, RGB, or RGBA color code below to check if it is valid.
+        </p>
+      </header>
+
+      <!-- Large Input Box -->
+      <label for="colorInput" class="input-label">Enter Color Code:</label>
+      <section class="input-group">
+        <input
+          type="text"
+          id="colorInput"
+          placeholder="e.g. #FF0000 or rgb(35, 138, 94)"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="scanBtn">Scan Code</button>
+      </section>
+
+      <!-- Easy-to-Tap Example Buttons -->
+      <p class="preset-title">Sample Color Codes (Click to Test):</p>
+      <div class="presets">
+        <button class="chip valid" data-val="#F00">#F00</button>
+        <button class="chip valid" data-val="#FF000080">#FF000080</button>
+        <button class="chip valid" data-val="rgb(35, 138, 94)">
+          rgb(35, 138, 94)
+        </button>
+        <button class="chip valid" data-val="rgba(62, 99, 221, 0.5)">
+          rgba(62, 99, 221, 0.5)
+        </button>
+        <button class="chip invalid" data-val="#GG0000">#GG0000</button>
+        <button class="chip invalid" data-val="rgb(300, 0, 0)">
+          rgb(300, 0, 0)
+        </button>
+      </div>
+
+      <!-- Essential Output Display -->
+      <section class="output-panel" id="outputPanel">
+        <button
+          type="button"
+          class="swatch-box"
+          id="colorSwatch"
+          title="Click to preview color"
+          disabled
+        >
+          <span id="swatchLabel">NO COLOR</span>
+        </button>
+
+        <div class="token-details">
+          <div class="result-row">
+            <span class="label">STATUS</span>
+            <span class="value" id="statusOutput">WAITING</span>
+          </div>
+          <div class="result-row">
+            <span class="label">TOKEN</span>
+            <code class="token-pill" id="tokenOutput">—</code>
+          </div>
+          <div class="result-row">
+            <span class="label">FINAL STATE</span>
+            <span class="value mono" id="stateOutput">q0</span>
+          </div>
+          <p class="reason" id="reasonOutput">
+            Enter a color code above or tap a sample button.
+          </p>
+
+          <!-- Large Quick View Details Button -->
+          <button type="button" class="details-toggle" id="openModalBtn">
+            Quick View Details
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Just-Right Color Preview Quick View Modal -->
+    <div
+      class="modal-backdrop"
+      id="colorPreviewModal"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="colorModalTitle"
+    >
+      <div class="color-modal-card">
+        <div class="color-modal-top">
+          <span class="badge" id="colorModalToken">TOKEN_HEX</span>
+          <button
+            type="button"
+            class="close-btn color-close-btn"
+            id="closeColorModalBtn"
+            aria-label="Close color preview"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="expanded-swatch" id="expandedSwatch"></div>
+
+        <div class="color-modal-footer">
+          <h2 id="colorModalTitle" class="color-code-display">#FF0000</h2>
+        </div>
+      </div>
+    </div>
+
+    <!-- Large, Easy-to-Read Quick View Modal -->
+    <div
+      class="modal-backdrop"
+      id="detailsModal"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+      <div class="modal-card">
+        <div class="modal-top">
+          <div>
+            <span class="badge">DFA PROOF &amp; EVIDENCE</span>
+            <h2 id="modalTitle">Validation Details</h2>
+          </div>
+          <button
+            type="button"
+            class="close-btn"
+            id="closeModalBtn"
+            aria-label="Close modal"
+          >
+            Close ✕
+          </button>
+        </div>
+
+        <!-- Summary Strip -->
+        <div class="modal-verdict" id="modalVerdict">
+          <span id="modalVerdictBadge">WAITING</span>
+          <code id="modalToken">—</code>
+        </div>
+
+        <!-- 1. DFA Method & Formal Proof -->
+        <div class="modal-section">
+          <h3>1. DFA Method &amp; Acceptance Proof</h3>
+          <p class="dfa-meta" id="dfaFormalSpec">
+            Start: q0 • Accepting (F): q4, q7, q9 (HEX) / q_accept (RGB/RGBA)
+          </p>
+          <p class="dfa-proof-text" id="dfaProofSummary">
+            Run a scan to inspect DFA state transitions.
+          </p>
+
+          <div class="trace-strip" id="dfaTraceStrip">
+            <span class="trace-empty"
+              >No character transitions recorded yet.</span
+            >
+          </div>
+        </div>
+
+        <!-- 2. Rule & Value Evidence -->
+        <div class="modal-section">
+          <h3>2. Rule &amp; Boundary Evidence</h3>
+          <ul class="evidence-list" id="evidenceList"></ul>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
